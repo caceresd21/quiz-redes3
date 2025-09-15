@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Redes 3</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #1e3c72, #2a5298);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 10px;
+    }
+    .quiz-container {
+      background: #fff;
+      color: #333;
+      border-radius: 15px;
+      padding: 20px;
+      max-width: 800px;
+      width: 100%;
+      box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+    }
+    h1 {
+      text-align: center;
+      color: #1e3c72;
+      font-size: 24px;
+    }
+    .question {
+      font-size: 18px;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+    }
+    .options label {
+      background: #f1f1f1;
+      margin: 6px 0;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 15px;
+    }
+    .options input {
+      margin-right: 8px;
+    }
+    .options label:hover {
+      background: #dce6f7;
+    }
+    .btn-container {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-top: 15px;
+      gap: 10px;
+    }
+    .btn {
+      flex: 1;
+      min-width: 100px;
+      padding: 10px;
+      font-size: 16px;
+      background: #1e3c72;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: #2a5298;
+    }
+    .feedback {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: bold;
+      text-align: center;
+    }
+    .correct {
+      background: #c8f7c5;
+      color: #256029;
+    }
+    .incorrect {
+      background: #f8d7da;
+      color: #721c24;
+    }
+    #timer {
+      font-size: 18px;
+      font-weight: bold;
+      text-align: center;
+      color: #e74c3c;
+      margin-bottom: 10px;
+    }
+    #resultado {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 10px;
+      background: #f1f1f1;
+      color: #333;
+    }
+    @media (max-width: 600px) {
+      h1 { font-size: 20px; }
+      .question { font-size: 16px; }
+      .btn { font-size: 14px; padding: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <h1>Quiz Redes 3</h1>
+    <div id="timer">Tiempo restante: 30s</div>
+    <div id="quiz"></div>
+    <div id="feedback"></div>
+    <div class="btn-container">
+      <button class="btn" onclick="prevQuestion()">Anterior</button>
+      <button class="btn" onclick="verificarRespuesta()">Verificar</button>
+      <button class="btn" onclick="nextQuestion()">Siguiente</button>
+    </div>
+    <div id="resultado"></div>
+  </div>
+
+  <script>
+    const preguntas = [
+      {texto:"1. El estándar ISO 27000 se encarga de...", opciones:["Regular el accionar de los hackers","Establecer el hacking ético como premisa en todas las empresas","Establecer parámetros para la configuración correcta de redes","Establecer parámetros para garantizar la seguridad de la información"], correctas:[3]},
+      {texto:"2. HTTPS, SSH, PPTP, TCP/IP son ejemplos de...", opciones:["Dispositivos","Protocolos","Medios","Herramientas"], correctas:[1]},
+      // ... todas las demás preguntas que ya tienes ...
+      {texto:"31. Canales en banda de 2.4GHz.", opciones:["11 canales","14 canales","7 canales","9 canales"], correctas:[1]}
+    ];
+
+    let preguntaActual = 0;
+    let respuestasUsuario = {};
+    let timer, tiempoRestante = 30;
+
+    function mostrarPregunta() {
+      clearInterval(timer);
+      tiempoRestante = 30;
+      actualizarTimer();
+      timer = setInterval(actualizarTimer, 1000);
+
+      const quiz = document.getElementById("quiz");
+      const q = preguntas[preguntaActual];
+      const seleccionadas = respuestasUsuario[preguntaActual] || [];
+      quiz.innerHTML = `
+        <div class="question">${q.texto}</div>
+        <div class="options">
+          ${q.opciones.map((op, i) =>
+            `<label><input type="checkbox" name="opcion" value="${i}" ${seleccionadas.includes(i) ? "checked" : ""}> ${op}</label>`
+          ).join("")}
+        </div>
+      `;
+      document.getElementById("feedback").innerHTML = "";
+    }
+
+    function actualizarTimer() {
+      document.getElementById("timer").textContent = `Tiempo restante: ${tiempoRestante}s`;
+      if (tiempoRestante <= 0) {
+        nextQuestion();
+      }
+      tiempoRestante--;
+    }
+
+    function guardarRespuesta() {
+      const seleccionados = Array.from(document.querySelectorAll('input[name="opcion"]:checked')).map(i => parseInt(i.value));
+      respuestasUsuario[preguntaActual] = seleccionados;
+    }
+
+    function verificarRespuesta() {
+      guardarRespuesta();
+      const q = preguntas[preguntaActual];
+      const resp = respuestasUsuario[preguntaActual] || [];
+      const feedback = document.getElementById("feedback");
+
+      if (JSON.stringify(resp.sort()) === JSON.stringify(q.correctas.sort())) {
+        feedback.innerHTML = `<div class="feedback correct">✅ Correcto</div>`;
+      } else {
+        feedback.innerHTML = `<div class="feedback incorrect">❌ Incorrecto. Respuesta correcta: ${q.correctas.map(c => q.opciones[c]).join(", ")}</div>`;
+      }
+    }
+
+    function nextQuestion() {
+      guardarRespuesta();
+      if (preguntaActual < preguntas.length - 1) {
+        preguntaActual++;
+        mostrarPregunta();
+      } else {
+        finalizarQuiz();
+      }
+    }
+
+    function prevQuestion() {
+      guardarRespuesta();
+      if (preguntaActual > 0) {
+        preguntaActual--;
+        mostrarPregunta();
+      }
+    }
+
+    function finalizarQuiz() {
+      clearInterval(timer);
+      let correctas = 0;
+      let incorrectas = [];
+      preguntas.forEach((p, i) => {
+        const resp = respuestasUsuario[i] || [];
+        if (JSON.stringify(resp.sort()) === JSON.stringify(p.correctas.sort())) {
+          correctas++;
+        } else {
+          incorrectas.push({pregunta: p.texto, correcta: p.correctas.map(c => p.opciones[c]).join(", "), tu: resp.length ? resp.map(c => p.opciones[c]).join(", ") : "No respondió"});
+        }
+      });
+
+      let resultado = `<h2>Resultado Final</h2>`;
+      resultado += `<p>Puntaje: ${correctas} / ${preguntas.length}</p>`;
+      if (incorrectas.length) {
+        resultado += `<h3>Preguntas incorrectas:</h3><ul>`;
+        incorrectas.forEach(i => {
+          resultado += `<li><b>${i.pregunta}</b><br>✅ Correcta: ${i.correcta}<br>❌ Tú: ${i.tu}</li>`;
+        });
+        resultado += `</ul>`;
+      }
+      document.getElementById("quiz").innerHTML = "";
+      document.getElementById("feedback").innerHTML = "";
+      document.getElementById("resultado").innerHTML = resultado;
+    }
+
+    mostrarPregunta();
+  </script>
+</body>
+</html>
