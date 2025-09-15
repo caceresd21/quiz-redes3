@@ -115,7 +115,7 @@
 <body>
   <div class="quiz-container">
     <h1>Quiz Redes 3</h1>
-    <div id="timer">Tiempo restante: 30s</div>
+    <div id="timer">Tiempo restante: 45s</div>
     <div id="quiz"></div>
     <div id="feedback"></div>
     <div class="btn-container">
@@ -130,17 +130,41 @@
     const preguntas = [
       {texto:"1. El estándar ISO 27000 se encarga de...", opciones:["Regular el accionar de los hackers","Establecer el hacking ético como premisa en todas las empresas","Establecer parámetros para la configuración correcta de redes","Establecer parámetros para garantizar la seguridad de la información"], correctas:[3]},
       {texto:"2. HTTPS, SSH, PPTP, TCP/IP son ejemplos de...", opciones:["Dispositivos","Protocolos","Medios","Herramientas"], correctas:[1]},
-      // ... todas las demás preguntas que ya tienes ...
+      {texto:"3. Hardware que permite la comunicación entre nodos de una red.", opciones:["Dispositivos","Tecnologías","Herramientas","Medios","Protocolos"], correctas:[0]},
+      {texto:"4. Técnica que permite cifrar mensajes.", opciones:["Criptoanálisis","Criptología","Criptografía"], correctas:[2]},
+      {texto:"5. Ventaja de trabajar con banda de 2.4GHz.", opciones:["El índice de absorción de obstáculos como paredes es menor que el de 5GHz.","No requiere del uso de tarjetas de red.","Tiene un menor alcance.","Existen menos dispositivos comerciales en esta banda, lo que lo hace menos susceptible a interferencias."], correctas:[0]},
+      {texto:"6. Medio de transmisión en WLAN.", opciones:["Luz infrarroja","Cable coaxial","Par trenzado","Fibra óptica"], correctas:[0]},
+      {texto:"7. Topología inalámbrica sin punto de acceso.", opciones:["Ad-Hoc","EBSS","Roaming","Fullmesh"], correctas:[0]},
+      {texto:"8. Tecnología de Wi-Fi 6G.", opciones:["802.11n","802.11ac","802.11ax","802.11ad"], correctas:[2]},
+      {texto:"9. Topología WLAN.", opciones:["Roaming","Estrella extendida","Infraestructura (BSS)","Fullmesh"], correctas:[2]},
+      {texto:"10. Componentes integrados en un router doméstico (selecciona 3).", opciones:["Antena","Switch","Extensor de red","Router","Punto de Acceso (AP)"], correctas:[0,1,4]},
+      {texto:"11. Direcciones IP por defecto en routers (selecciona 2).", opciones:["192.168.10.1","192.168.1.1","192.168.0.0","192.168.0.1"], correctas:[1,3]},
+      {texto:"12. La seguridad de la información protege solo hardware/software.", opciones:["Verdadero","Falso"], correctas:[1]},
+      {texto:"13. Soporte de conexión en redes.", opciones:["Herramientas","Técnicas","Protocolos","Medios","Tecnologías"], correctas:[3]},
+      {texto:"14. Seguridad Informática, de la Información y de redes son sinónimos.", opciones:["Verdadero","Falso"], correctas:[1]},
+      {texto:"15. Definición de WLAN.", opciones:["Wireless Personal Area Network (WPAN)","Wireless Wide Area Network (WWAN)","Wireless Metropolitan Area Network (WMAN)","Wireless Local Area Network (WLAN)"], correctas:[3]},
+      {texto:"17. Las redes inalámbricas no son susceptibles a interferencias.", opciones:["Verdadero","Falso"], correctas:[1]},
+      {texto:"18. Servicio que garantiza que la información no se altere.", opciones:["Integridad","Autenticación","Confidencialidad","Disponibilidad","No repudio"], correctas:[0]},
+      {texto:"19. Modo de seguridad más completo en Wi-Fi.", opciones:["WPA (PSK)","WPA2 (PSK2)","TKIP","WEP abierto"], correctas:[1]},
+      {texto:"20. Red con mayor cobertura.", opciones:["WPAN","WWAN","WMAN","WLAN"], correctas:[1]},
+      {texto:"21. Persona con conocimientos técnicos en beneficio común.", opciones:["Usuario","Desarrollador","Administrador de red","Programador","Hacker"], correctas:[4]},
+      {texto:"22. Identificación de una red inalámbrica.", opciones:["Estableciendo el modo de seguridad","Estableciendo un canal estándar","Por su dirección de red","Estableciendo el SSID"], correctas:[3]},
+      {texto:"23. Servicio que mantiene la información lejos de no autorizados.", opciones:["Autenticación","Disponibilidad","No repudio","Integridad","Confidencialidad"], correctas:[4]},
+      {texto:"25. Estándar IEEE 802.11 no válido.", opciones:["802.11b","802.11ac","802.11a","802.11z"], correctas:[3]},
+      {texto:"27. Eventos que causan daños a la información.", opciones:["Vulnerabilidad","Amenaza","Riesgo tecnológico","Seguridad en redes"], correctas:[1]},
+      {texto:"28. Programas para simplificar tareas.", opciones:["Herramientas","Técnicas","Tecnologías","Dispositivos","Protocolos"], correctas:[0]},
+      {texto:"29. Amenaza WLAN común.", opciones:["Ataque Denial of Service","Malware","Phishing","Sniffing"], correctas:[0]},
+      {texto:"30. Probabilidad de que una amenaza explote una vulnerabilidad.", opciones:["Riesgo","Amenaza","Vulnerabilidad","Impacto"], correctas:[0]},
       {texto:"31. Canales en banda de 2.4GHz.", opciones:["11 canales","14 canales","7 canales","9 canales"], correctas:[1]}
     ];
 
     let preguntaActual = 0;
     let respuestasUsuario = {};
-    let timer, tiempoRestante = 30;
+    let timer, tiempoRestante = 45;
 
     function mostrarPregunta() {
       clearInterval(timer);
-      tiempoRestante = 30;
+      tiempoRestante = 45;
       actualizarTimer();
       timer = setInterval(actualizarTimer, 1000);
 
